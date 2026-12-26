@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index zero returns two and the next index returns three.",
+      "clause": "primes",
+      "conclusion": "The selected entries are all primes in increasing order.",
+      "definitions": "The indexed prime is the nth natural number satisfying primality.",
+      "dependencies": "Strict monotonicity of the nth prime uses infinitude of primes.",
+      "hypotheses": "Infinitude ensures the enumeration is defined at every index.",
+      "nonvacuity": "The first three indices yield two, three and five.",
+      "quantifiers": "The index ranges over all natural numbers from zero.",
+      "scope_and_credit": "The indexing is an encoding of the ordered prime list in the entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length one gives equal endpoints and no internal gap condition.",
+      "clause": "nonempty",
+      "conclusion": "The block contains at least its initial indexed prime.",
+      "definitions": "The length counts entries and determines the inclusive last index.",
+      "dependencies": "The index convention and natural subtraction use positivity here.",
+      "hypotheses": "Positivity precedes use of predecessor arithmetic at the last index.",
+      "nonvacuity": "The singleton at two hundred eleven witnesses the length one case.",
+      "quantifiers": "The cluster length is an arbitrary positive natural number.",
+      "scope_and_credit": "This is the nonempty block already implicit in the source definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial block begins at two without a preceding prime.",
+      "clause": "left",
+      "conclusion": "A qualifying block cannot be extended to its left.",
+      "definitions": "There is either an initial index or a gap to the previous prime.",
+      "dependencies": "Prime order and the fixed gap limit give the left cut.",
+      "hypotheses": "The predecessor is used only for a start beyond index zero.",
+      "nonvacuity": "The gap from one hundred thirteen to one hundred twenty seven supplies a later left cut.",
+      "quantifiers": "For each indexed block the rule is applied at its left end.",
+      "scope_and_credit": "This is the left half of maximality in the sequence definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality stays inside a cluster and a singleton has no internal pair.",
+      "clause": "gaps",
+      "conclusion": "Every internal gap is at most the chosen limit.",
+      "definitions": "An internal index and its successor lie within the block length.",
+      "dependencies": "The addition comparison is equivalent to a prime difference bound.",
+      "hypotheses": "The tested index is strictly before the final prime of the block.",
+      "nonvacuity": "The initial block includes the internal gap of exactly eight from eighty nine to ninety seven.",
+      "quantifiers": "Every pair of adjacent indices inside the block is tested.",
+      "scope_and_credit": "The entry measures gaps between consecutive primes in the full list.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At gap eight the first closure is from one hundred thirteen to one hundred twenty seven.",
+      "clause": "right",
+      "conclusion": "A larger gap makes extension to the right impossible.",
+      "definitions": "The last index and the following index differ by one.",
+      "dependencies": "The rule uses the same strict comparison as the left boundary.",
+      "hypotheses": "The ordered list has a next prime at every finite end.",
+      "nonvacuity": "The successor one hundred twenty seven verifies the first right cut at limit eight.",
+      "quantifiers": "The one successor of the last index is tested for each block.",
+      "scope_and_credit": "Both cut conditions encode maximality rather than just a short gap run.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cluster and any table bound are separate from this existential claim.",
+      "clause": "exists",
+      "conclusion": "One block meeting the gap and span bounds would give an affirmative answer.",
+      "definitions": "Each index pair describes a block of the actual prime sequence.",
+      "dependencies": "The candidate must satisfy both closures as well as every internal gap.",
+      "hypotheses": "The existential statement has no conjectural premise.",
+      "nonvacuity": "The existence of later blocks is certain, with the extra span inequality unsettled.",
+      "quantifiers": "The question asks for one later starting index and one length.",
+      "scope_and_credit": "This is the first sentence of the main comment, posed by Bhatt.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The block starting at one hundred twenty seven is eligible as later.",
+      "clause": "later",
+      "conclusion": "The witness lies strictly after the first maximal block.",
+      "definitions": "Only the index zero block contains the first prime two.",
+      "dependencies": "The index condition is applied with the full cluster predicate.",
+      "hypotheses": "The left cut stops an internal segment of the first block from counting.",
+      "nonvacuity": "The second gap eight block is an explicit later block.",
+      "quantifiers": "The start index is positive for the block offered as a witness.",
+      "scope_and_credit": "The chronological order comes from Bhatt's one based cluster numbering.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pair seventeen and nineteen illustrates an allowed internal gap.",
+      "clause": "limit",
+      "conclusion": "The witness belongs to this particular partition of the primes.",
+      "definitions": "The cluster predicate applies the same limit at every adjacency.",
+      "dependencies": "Changing the parameter changes both the internal and the boundary tests.",
+      "hypotheses": "An internal gap may equal eight and an outer gap must exceed it.",
+      "nonvacuity": "The gap of exactly eight between eighty nine and ninety seven is retained in the initial block.",
+      "quantifiers": "The existential statement uses a fixed gap limit of eight.",
+      "scope_and_credit": "The limit comes from the title and definition of this particular entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One hundred twelve is the smallest even span meeting the inequality.",
+      "clause": "threshold",
+      "conclusion": "A successful witness has span strictly greater than one hundred eleven.",
+      "definitions": "Span is an endpoint difference in the natural numbers.",
+      "dependencies": "Jambula's upper bound allows even values through one hundred eighty eight.",
+      "hypotheses": "The first span is one hundred eleven and later endpoints are odd.",
+      "nonvacuity": "The even value one hundred twelve is compatible with the upper bound, with no prime witness supplied.",
+      "quantifiers": "The strict span comparison applies to the one later witness.",
+      "scope_and_credit": "The strict threshold is Bhatt's open question, before the conditional prediction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3208b5851dda3655866a7971956b8ca2885b4c839f5bb16ab38424e4f259edff",
+  "repository": "lean4human/L4H-20261226-080219-ED8E-BhattLaterPrimeClusterSpan",
+  "reviewer_operation": "site-review-v4tv6HPdi_pgwJnvPbSaP7AdwYqsaPpZjiZHF2so-WM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The independent checks cover the ordered prime list, both outer cuts, every internal gap and the inclusive endpoint calculation. The positive starting index, exact gap limit and strict threshold together encode the complete unconditional existence question. The adjacent prediction remains a separate point.",
+  "source_digest": "e9d13df64075bf230cc146a8709e05b39c12f98b3008c164d5899ecf05b4bb79",
+  "target_id": "proposition"
+}
