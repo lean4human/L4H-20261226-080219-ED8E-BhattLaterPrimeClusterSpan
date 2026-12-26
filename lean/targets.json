@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "68954a7bc666d1fe6a492038b511dfed944da5db41370a4ebeff78e3b9c348bc",
-      "source": {
-        "revision": "51a711e938520067c102173e8d8892b75bb33a27",
-        "path": "README.md",
-        "sha256": "e9d13df64075bf230cc146a8709e05b39c12f98b3008c164d5899ecf05b4bb79",
-        "authors": [
-          "Jwalin Bhatt"
-        ],
-        "locator": "Jwalin Bhatt, OEIS A400690, revision twenty six, lines five and six, the definition and the first sentence of the first comment.",
-        "prior_credit": "Jwalin Bhatt posed the question. Venkateshwar Reddy Jambula proved an upper bound of 188 for later spans. Open Math Agents records the question and two conditional reductions."
-      },
       "reading": {
         "en": {
           "statement": "List all primes in increasing order. Split the list wherever two consecutive primes differ by more than $8$, and nowhere else. Call each resulting maximal block a cluster. Its span is the last prime minus the first, so a singleton has span $0$.\n\nThe first cluster runs from $2$ through $113$ and has span $111$. Does any later cluster have span strictly greater than $111$?",
@@ -35,7 +23,43 @@
           "title": "相邻素数间隔不超过八时，后续素数簇的跨度能超过一百一十一吗",
           "value": "只要有一簇的首尾相距足够远，就能肯定地回答问题。簇内素数的个数是另一个统计量。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Equality with 111 would not qualify. Singletons have span zero. No finite search cutoff or assumption on prime tuples is imposed.",
+        "correspondence": {
+          "conclusion": "The last prime of some later cluster exceeds its first prime by more than one hundred and eleven.",
+          "correspondence": "A positive starting index and a preceding gap greater than eight exclude the initial cluster and proper suffixes. Every internal gap is at most eight. A following gap greater than eight gives the right endpoint. A positive length makes the last index at least the first, so natural subtraction gives the exact span.",
+          "definitions": "All primes in increasing order, indexed from zero. A cluster is a nonempty run of consecutive primes, with every gap at most eight, bounded on each side by a larger gap or by the start of the list.",
+          "hypotheses": "All later maximal clusters with consecutive gaps at most eight.",
+          "reviewer": "site-review-v4tv6HPdi_pgwJnvPbSaP7AdwYqsaPpZjiZHF2so-WM",
+          "scope": "Equality with 111 would not qualify. Singletons have span zero. No finite search cutoff or assumption on prime tuples is imposed.",
+          "source_statement": "List all primes in increasing order. Split the list wherever two consecutive primes differ by more than $8$, and nowhere else. Call each resulting maximal block a cluster. Its span is the last prime minus the first, so a singleton has span $0$.\n\nThe first cluster runs from $2$ through $113$ and has span $111$. Does any later cluster have span strictly greater than $111$?"
+        },
+        "dependencies": "Mathlib natural primes, increasing prime enumeration and natural number arithmetic.",
+        "domains": "All primes in increasing order, indexed from zero. A cluster is a nonempty run of consecutive primes, with every gap at most eight, bounded on each side by a larger gap or by the start of the list.",
+        "evidence": {
+          "audit_sha256": "4eb346105119b105ce722776cd05f4cebdb32b68f2f6c5ca6f2995a335cad7fe",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3208b5851dda3655866a7971956b8ca2885b4c839f5bb16ab38424e4f259edff"
+        },
+        "nonvacuity": "The second cluster consists of 127, 131, 137 and 139. Its span is twelve. The fifth cluster consists of 211 alone.",
+        "preparer": "site-publication-51a711e938520067c102173e8d8892b75bb33a27",
+        "reviewer": "site-review-v4tv6HPdi_pgwJnvPbSaP7AdwYqsaPpZjiZHF2so-WM",
+        "source_sha256": "e9d13df64075bf230cc146a8709e05b39c12f98b3008c164d5899ecf05b4bb79",
+        "target_digest": "68954a7bc666d1fe6a492038b511dfed944da5db41370a4ebeff78e3b9c348bc"
+      },
+      "source": {
+        "authors": [
+          "Jwalin Bhatt"
+        ],
+        "locator": "Jwalin Bhatt, OEIS A400690, revision twenty six, lines five and six, the definition and the first sentence of the first comment.",
+        "path": "README.md",
+        "prior_credit": "Jwalin Bhatt posed the question. Venkateshwar Reddy Jambula proved an upper bound of 188 for later spans. Open Math Agents records the question and two conditional reductions.",
+        "revision": "51a711e938520067c102173e8d8892b75bb33a27",
+        "sha256": "e9d13df64075bf230cc146a8709e05b39c12f98b3008c164d5899ecf05b4bb79"
+      },
+      "state": "ready",
+      "target_digest": "68954a7bc666d1fe6a492038b511dfed944da5db41370a4ebeff78e3b9c348bc"
     }
   }
 }
