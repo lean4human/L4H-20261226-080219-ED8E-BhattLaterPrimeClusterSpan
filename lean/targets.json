@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-080219-ED8E-BhattLaterPrimeClusterSpan",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "68954a7bc666d1fe6a492038b511dfed944da5db41370a4ebeff78e3b9c348bc",
+      "source": {
+        "revision": "51a711e938520067c102173e8d8892b75bb33a27",
+        "path": "README.md",
+        "sha256": "e9d13df64075bf230cc146a8709e05b39c12f98b3008c164d5899ecf05b4bb79",
+        "authors": [
+          "Jwalin Bhatt"
+        ],
+        "locator": "Jwalin Bhatt, OEIS A400690, revision twenty six, lines five and six, the definition and the first sentence of the first comment.",
+        "prior_credit": "Jwalin Bhatt posed the question. Venkateshwar Reddy Jambula proved an upper bound of 188 for later spans. Open Math Agents records the question and two conditional reductions."
+      },
+      "reading": {
+        "en": {
+          "statement": "List all primes in increasing order. Split the list wherever two consecutive primes differ by more than $8$, and nowhere else. Call each resulting maximal block a cluster. Its span is the last prime minus the first, so a singleton has span $0$.\n\nThe first cluster runs from $2$ through $113$ and has span $111$. Does any later cluster have span strictly greater than $111$?",
+          "title": "Can a later prime cluster span more than 111 when consecutive gaps are at most eight",
+          "value": "One later cluster with sufficiently distant endpoints would settle existence. The number of primes in the cluster is a separate statistic."
+        },
+        "zh": {
+          "statement": "把全部素数从小到大排列，恰在相邻素数之差大于 $8$ 的地方断开。称所得每个极大连续段为一簇。用末尾素数减去开头素数，所得的差称为这一簇的跨度。只含一个素数的簇跨度为 $0$。\n\n第一簇从 $2$ 到 $113$，跨度为 $111$。在第一簇之后，是否存在跨度严格大于 $111$ 的一簇？",
+          "title": "相邻素数间隔不超过八时，后续素数簇的跨度能超过一百一十一吗",
+          "value": "只要有一簇的首尾相距足够远，就能肯定地回答问题。簇内素数的个数是另一个统计量。"
+        }
+      }
+    }
+  }
 }
